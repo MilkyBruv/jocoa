@@ -31,7 +31,7 @@ void help(JOCOA_COMMAND_ARGS)
     "\t\t\033[36m-no-search\033[39m - Compiles without searching for new source files or dependencies\n"
     "\t\t\033[36m-fat\033[39m - Compiles project and all dependencies into one .jar\n"
 
-    "\tsearch - Searches for new source files or dependencies, and appends them to jocoa.json\n"
+    "\tsearch - Searches for new source files or dependencies, and appends them to jocoa.ini\n"
 
     "\tclean - Cleans current project of compilation files", JOCOA_VERSION);
 }
@@ -43,12 +43,25 @@ void info(JOCOA_COMMAND_ARGS)
 
 void new(JOCOA_COMMAND_ARGS)
 {
-    for (size_t i = 0; i < argc; i++)
-    {
-        printf("%s,\n", argv[i]);
-    }
+    char* name;
+    char* package;
+    char* typeStr, type;
+
+    printf("Enter options for new project (options marked with * are required)\n");
+
+    // Project name
+    printf("*Project Name: ");
+    scanf("%s", name);
     
-    create_file(argv[2]);
+    // Project type
+    printf("Project Type - (r)unnable/(l)ibrary, leave blank for default (runnable): ");
+    scanf("%s", typeStr);
+    type = typeStr[0];
+
+    
+    // Project package
+    printf("Package Name: ");
+    scanf("%s", name);
 }
 
 void search(JOCOA_COMMAND_ARGS)

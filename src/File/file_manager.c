@@ -1,6 +1,6 @@
 #include "file_manager.h"
 
-void create_directory(char path[])
+int create_directory(char path[])
 {
     char* folders[JOCOA_MAX_PATH];
 
@@ -39,16 +39,18 @@ void create_directory(char path[])
         {
             sprintf(log_str, "Created %s", current_path);
             logger_info(log_str);
+            return 0;
         }
         else
         {
             sprintf(log_str, "Failed to create %s", current_path);
             logger_error(log_str);
+            return 1;
         }
     }
 }
 
-void clear_directory(char path[])
+int clear_directory(char path[])
 {
     
 }
@@ -67,7 +69,7 @@ void clear_directory(char path[])
     }   
 #endif
 
-void create_file(char path[])
+int create_file(char path[])
 {
     char* folders[JOCOA_MAX_PATH];
 
@@ -103,24 +105,61 @@ void create_file(char path[])
     {
         sprintf(log_str, "Failed to create %s", file_path);
         logger_error(log_str);
-        return;
+        fclose(file);
+        return 1;
     }
     else
     {
         sprintf(log_str, "Created %s", file_path);
         logger_info(log_str);
-
-        
+        fclose(file);
+        return 0;
     }
+}
 
-    fclose(file);
+int write_file(char path[], char contents[])
+{
+    char log_str[JOCOA_MAX_PATH];
+
+    char file_path[JOCOA_MAX_PATH];
+    sprintf(file_path, ".%c%s", JOCOA_OS_SEP, path);
+
+    if (create_file(path) == 1)
+    {
+        sprintf(log_str, "Failed to write to %s", file_path);
+        logger_error(log_str);
+        return 1;
+    }
+    else
+    {
+        FILE* file = fopen(file_path, "w");
+
+        if (file == NULL)
+        {
+            sprintf(log_str, "Failed to write to %s", file_path);
+            logger_error(log_str);
+            return 1;
+        }
+    }
 }
 
 char* standardise_path(char path[])
 {
-    #if defined(_WIN32) || defined(_WIN64)
+    #if defined(OS_WINDOWS)
         return str_replace_char(path, '/', JOCOA_OS_SEP, JOCOA_MAX_PATH);
-    #elif defined(__linux__) || defined(_APPLE__) || defined(__unix__)
+    #elif defined(OS_UNIX)
         return str_replace_char(path, '\\', JOCOA_OS_SEP, JOCOA_MAX_PATH);
     #endif
 }
+
+#if defined(OS_WINDOWS)
+    void get_system_user(char user[])
+    {
+        GetUserNameA(user, sizeof(user) / sizeof(char));
+    }
+#elif defined(OS_UNIX)
+    void get_system_user(char user[])
+    {
+        getlogin_r(user, sizeof(user) / sizeof(char));
+    }
+#endif

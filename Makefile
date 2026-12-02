@@ -1,4 +1,4 @@
-SOURCES := $(wildcard src/**/*.c)
+SOURCES := $(wildcard src/**/*.c) ./lib/include/minini_15/*.c
 COMP_ARGS_WIN := $(SOURCES) -o jocoa.exe -std=c99
 COMP_ARGS_LINUX := $(SOURCES) -o jocoa -std=c99
 # WIN_DEST := C:/jocoa

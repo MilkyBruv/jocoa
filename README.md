@@ -12,7 +12,7 @@
 
 <br/>
 
-**Jocoa** is a Java project management tool for the command-line. It requires a single `jocoa.json` file to be preset to compile, execute, build, and package a Java project. This tool supports dependencies, natives, testing, runnable projects, and library projects in a simple way to aid developers create quick, lightweight projects with very little setup needed.
+**Jocoa** is a Java project management tool for the command-line. It requires a single `jocoa.ini` file to be preset to compile, execute, build, and package a Java project. This tool supports dependencies, natives, testing, runnable projects, and library projects in a simple way to aid developers create quick, lightweight projects with very little setup needed.
 
 Jocoa aims to fill the need of a simple, lightweight, yet reliable project management tool for Java, that requires very little adaptation for existing projects.
 
@@ -20,7 +20,7 @@ Jocoa aims to fill the need of a simple, lightweight, yet reliable project manag
 
 - Quick and easy to install.
 - Very Beginner-friendly.
-- Relies on one single, small JSON file.
+- Relies on one single, small INI file.
 - Lightweight and simple.
 - Easily adapatable for existing projects using other project management tools.
 - Releases for Windows and Linux, with only the need of G++ or Clang++ to setup, no CMake.
@@ -34,7 +34,7 @@ Jocoa aims to fill the need of a simple, lightweight, yet reliable project manag
 - `build` - Compiles current project as .jar.
     - `-no-search` - Compiles without searching for new source files or dependencies.
     - `-fat` - Compiles project and all dependencies into one .jar.
-- `search` - Searches for new source files or dependencies, and appends them to `jocoa.json`.
+- `search` - Searches for new source files or dependencies, and appends them to `jocoa.ini`.
 - `clean` - Cleans current project of compilation files.
 
 ## Quick Start
@@ -50,9 +50,9 @@ And that's it!
 
 ## Example Project
 
-### jocoa.json
+### jocoa.ini
 
-```json
+```ini
 {
 	"name": "BasicProject",
 	"type": "runnable",
@@ -85,7 +85,7 @@ public class Main {
 ### File tree
 
 ```
-jocoa.json
+jocoa.ini
 
 bin
 lib

@@ -14,23 +14,20 @@
 
 /// @brief Creates the specified directory split by `/` or `\`
 /// @param path The path to create
-void create_directory(char path[]);
+int create_directory(char path[]);
 
 /// @brief Clears the specified directory of all files and folders
 /// @param path The path to clear
-void clear_directory(char path[]);
+int clear_directory(char path[]);
 
 void get_current_directory(char* dir);
 
 // void remove(char* path);
-void create_file(char path[]);
-void writeFile(char* path, char* contents);
+int create_file(char path[]);
+int write_file(char path[], char contents[]);
 bool exists(char* path);
 char* standardise_path(char path[]);
-void localisePath(char* path);
-void simplifyPath(char* path);
-char* simplifyPathNew(char* path);
 void searchForFiles(char* path, char* filetype, char* jsonArray[]);
-char* getSystemUser();
+void get_system_user(char user[]);
 
 #endif
