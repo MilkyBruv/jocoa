@@ -1,17 +1,21 @@
 #ifndef MACROS_H
 #define MACROS_H
 
+#define JOCOA_MAX_PATH 4096
+
 #if defined(_WIN32) || defined(_WIN64)
     #define JOCOA_OS_CP_SEP ';'
     #define JOCOA_OS_CP_SEP_STR ";"
     #define JOCOA_OS_SEP '\\'
     #define JOCOA_OS_SEP_STR "\\"
+    #define OS_WINDOWS
     #include <Windows.h>
 #elif defined(__linux__) || defined(_APPLE__) || defined(__unix__)
     #define JOCOA_OS_CP_SEP ':'
     #define JOCOA_OS_CP_SEP_STR ":"
     #define JOCOA_OS_SEP '/'
     #define JOCOA_OS_SEP_STR "/"
+    #define OS_UNIX
     #include <sys/stat.h>
     #include <sys/types.h>
     #include <unistd.h>

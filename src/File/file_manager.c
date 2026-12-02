@@ -12,8 +12,8 @@ void create_directory(char path[])
     str_split(new_path, JOCOA_OS_SEP_STR, folders, JOCOA_MAX_PATH, &count);
 
     int success;
-    char log_str[256];
-    char current_path[256] = ".";
+    char log_str[JOCOA_MAX_PATH];
+    char current_path[JOCOA_MAX_PATH] = ".";
 
     // Loop through each folder and create each one
     for (size_t i = 0; i < count; i++)
@@ -28,9 +28,9 @@ void create_directory(char path[])
         strcat(current_path, folders[i]);
 
         // Create current_path
-        #if defined(_WIN32) || defined(_WIN64)
+        #if defined(OS_WINDOWS)
             success = CreateDirectory(current_path, NULL);
-        #elif defined(__linux__) || defined(_APPLE__) || defined(__unix__)
+        #elif defined(OS_UNIX)
             // returns 0 for pass, -1 for fail, so + 1 is 0 (false) and 1 (true)
             success = (bool) (mkdir(current_path, 0777) + 1);
         #endif
@@ -45,14 +45,75 @@ void create_directory(char path[])
             sprintf(log_str, "Failed to create %s", current_path);
             logger_error(log_str);
         }
-
-        printf("post POST check\n");
     }
 }
 
 void clear_directory(char path[])
 {
     
+}
+
+#if defined(OS_WINDOWS)
+    void get_current_directory(char* dir)
+    {
+        DWORD len = GetCurrentDirectoryA((DWORD) JOCOA_MAX_PATH, dir);
+
+        if (len == 0 || len >= JOCOA_MAX_PATH) { printf("idiot\n"); }
+    }
+#elif defined(OS_UNIX)
+    void get_current_directory(char* dir)
+    {
+        // get dir on unix somehow idk   
+    }   
+#endif
+
+void create_file(char path[])
+{
+    char* folders[JOCOA_MAX_PATH];
+
+    // Standardise path for current os
+    char* new_path = standardise_path(path);
+
+    char file_path[JOCOA_MAX_PATH];
+    sprintf(file_path, ".%c%s", JOCOA_OS_SEP, path);
+
+    // Split folders
+    size_t count;
+    str_split(new_path, JOCOA_OS_SEP_STR, folders, JOCOA_MAX_PATH, &count);
+
+    char log_str[JOCOA_MAX_PATH];
+    char current_path[JOCOA_MAX_PATH] = ".";
+
+    // count - 1 to skip the final file
+    for (size_t i = 0; i < count - 1; i++)
+    {
+        // Skip "../" and "./"
+        if (strcmp(folders[i], "..") == 0 || strcmp(folders[i], ".") == 0) { continue; }
+
+        // Append next folder to current_path
+        strcat(current_path, JOCOA_OS_SEP_STR);
+        strcat(current_path, folders[i]);
+    }
+
+    create_directory(current_path);
+
+    FILE* file = fopen(file_path, "a");
+
+    if (file == NULL)
+    {
+        sprintf(log_str, "Failed to create %s", file_path);
+        logger_error(log_str);
+        return;
+    }
+    else
+    {
+        sprintf(log_str, "Created %s", file_path);
+        logger_info(log_str);
+
+        
+    }
+
+    fclose(file);
 }
 
 char* standardise_path(char path[])

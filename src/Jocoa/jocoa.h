@@ -13,7 +13,7 @@
 void init(JOCOA_COMMAND_ARGS);
 void help(JOCOA_COMMAND_ARGS);
 void info(JOCOA_COMMAND_ARGS);
-void _new(JOCOA_COMMAND_ARGS);
+void new(JOCOA_COMMAND_ARGS);
 void search(JOCOA_COMMAND_ARGS);
 void run(JOCOA_COMMAND_ARGS);
 void clean(JOCOA_COMMAND_ARGS);

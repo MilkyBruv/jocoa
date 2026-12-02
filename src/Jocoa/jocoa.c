@@ -41,16 +41,14 @@ void info(JOCOA_COMMAND_ARGS)
     
 }
 
-void _new(JOCOA_COMMAND_ARGS)
+void new(JOCOA_COMMAND_ARGS)
 {
     for (size_t i = 0; i < argc; i++)
     {
         printf("%s,\n", argv[i]);
     }
     
-
-    // create_directory(dir);
-    printf("done?\n");
+    create_file(argv[2]);
 }
 
 void search(JOCOA_COMMAND_ARGS)

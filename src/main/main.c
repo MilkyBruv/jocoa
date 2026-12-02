@@ -3,15 +3,15 @@
 #include "./../jocoa/jocoa.h"
 #include "./../utils/str_utils.h"
 
-typedef struct hash_element
+typedef struct
 {
     const char key[JOCOA_TOTAL_COMMAND_ALIASES][JOCOA_COMMAND_SIZE];
     void (*pair)(JOCOA_COMMAND_ARGS);
-} hash_element_t;
+} map_element_t;
 
-const hash_element_t command_map[JOCOA_TOTAL_COMMANDS] = {
+const map_element_t command_map[JOCOA_TOTAL_COMMANDS] = {
     {.key = {"init"}, .pair = &init},
-    {.key = {"new"}, .pair = &_new},
+    {.key = {"new"}, .pair = &new},
     {.key = {"search"}, .pair = &search},
     {.key = {"run"}, .pair = &run},
     {.key = {"clean"}, .pair = &clean},
