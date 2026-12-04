@@ -1,13 +1,13 @@
 #include "str_utils.h"
 
-void str_split(char str[], const char* delimiter, char* output[], const size_t occurences, size_t* count)
+void str_split(char str[], const char *delimiter, char *output[], const size_t occurences, size_t *count)
 {   
     if (occurences == 0) { return; }
 
     char* token = strtok(str, delimiter);
     size_t i = 0;
 
-    while (token != NULL && i < occurences) // add 1 cuz need to split around delimiter
+    while (token != NULL && (i < occurences && occurences > 0)) // add 1 cuz need to split around delimiter
     {
         output[i++] = token;
         token = strtok(NULL, delimiter);
@@ -29,6 +29,24 @@ char* str_remove(char str[], const char* token, const size_t occurences)
     }
 
     return new_str;
+}
+
+char* str_remove_char(char str[], const char token, const size_t occurences)
+{
+    // https://stackoverflow.com/questions/9895216/how-to-remove-all-occurrences-of-a-given-character-from-string-in-c
+
+    char* read = str;
+    char* write = str;
+
+    while (*read)
+    {
+        *write = *read++;
+        write += (*write != token); // returns 1 or 0 so makes sense i think
+    }
+
+    *write = '\0';
+
+    return write;
 }
 
 char* str_replace(char str[], const char* find, const char* replace, const size_t occurences)
@@ -57,7 +75,7 @@ char* str_replace_char(char str[], const char find, const char replace, const si
 
     for (size_t i = 0; i < strlen(str); i++)
     {
-        if (count > occurences) { break; }
+        if (occurences > 0 && count > occurences) { break; }
         if (str[i] == find) { str[i] = replace; count++; }
     }
 

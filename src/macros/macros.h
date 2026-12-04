@@ -10,6 +10,7 @@
     #define JOCOA_OS_SEP_STR "\\"
     #define OS_WINDOWS
     #include <Windows.h>
+    #include <Lmcons.h>
 #elif defined(__linux__) || defined(_APPLE__) || defined(__unix__)
     #define JOCOA_OS_CP_SEP ':'
     #define JOCOA_OS_CP_SEP_STR ":"

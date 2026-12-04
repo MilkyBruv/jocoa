@@ -39,13 +39,11 @@ int create_directory(char path[])
         {
             sprintf(log_str, "Created %s", current_path);
             logger_info(log_str);
-            return 0;
         }
         else
         {
             sprintf(log_str, "Failed to create %s", current_path);
             logger_error(log_str);
-            return 1;
         }
     }
 }
@@ -138,10 +136,43 @@ int write_file(char path[], char contents[])
         {
             sprintf(log_str, "Failed to write to %s", file_path);
             logger_error(log_str);
+            fclose(file);
             return 1;
         }
+
+        fprintf(file, "%s", contents);
+        fclose(file);
+        return 0;
     }
 }
+
+bool exists(char path[])
+{
+    // Check if file exists
+    FILE* file = fopen(path, "r");
+    bool status = file != NULL;
+    fclose(file);
+
+    return status;
+}
+
+#if defined(OS_WINDOWS)
+    int truncate_file(char path[])
+    {
+        FILE* file = fopen(path, "w");
+
+        if (file == NULL)
+        {
+            fclose(file);
+            return 1;
+        }
+
+        fclose(file);
+        return 0;
+    }
+#elif defined(OS_UNIX)
+    return str_replace_char(path, '\\', JOCOA_OS_SEP, JOCOA_MAX_PATH);
+#endif
 
 char* standardise_path(char path[])
 {
@@ -155,7 +186,10 @@ char* standardise_path(char path[])
 #if defined(OS_WINDOWS)
     void get_system_user(char user[])
     {
-        GetUserNameA(user, sizeof(user) / sizeof(char));
+        char buffer[UNLEN + 1];
+        DWORD len = UNLEN + 1;
+        GetUserName(buffer, &len);
+        sprintf(user, "%s", buffer);
     }
 #elif defined(OS_UNIX)
     void get_system_user(char user[])
