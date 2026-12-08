@@ -1,6 +1,6 @@
 SOURCES := $(wildcard src/**/*.c) ./lib/include/minini_15/*.c
-COMP_ARGS_WIN := $(SOURCES) -o jocoa.exe -std=c99
-COMP_ARGS_LINUX := $(SOURCES) -o jocoa -std=c99
+COMP_ARGS_WIN := $(SOURCES) -o jocoa.exe -std=c99 -I./lib/include
+COMP_ARGS_LINUX := $(SOURCES) -o jocoa -std=c99 -I./lib/include
 # WIN_DEST := C:/jocoa
 WIN_DEST := C:\User Program Files\jocoa
 LINUX_DEST := /usr/local/bin

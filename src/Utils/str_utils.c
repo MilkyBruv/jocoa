@@ -1,6 +1,6 @@
 #include "str_utils.h"
 
-void str_split(char str[], const char *delimiter, char *output[], const size_t occurences, size_t *count)
+void str_split(char str[], const char* delimiter, char* output[], const size_t occurences, size_t* count)
 {   
     if (occurences == 0) { return; }
 

@@ -2,6 +2,7 @@
 #define JOCOA_H
 
 #include <stdio.h>
+#include <minini_15/minIni.h>
 #include "./../macros/macros.h"
 #include "./../file/file_manager.h"
 

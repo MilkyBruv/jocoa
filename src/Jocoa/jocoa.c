@@ -45,7 +45,7 @@ void new(JOCOA_COMMAND_ARGS)
 {
     char in_name[64] = {'\0'};
     char package[128] = {'\0'};
-    char type_str[8] = {'\0'};
+    char type_str[12] = {'\0'};
     char default_package[UNLEN + 1] = {'\0'};
     char package_path[UNLEN + 1] = {'\0'};
     char user[UNLEN + 1] = {'\0'};
@@ -60,7 +60,11 @@ void new(JOCOA_COMMAND_ARGS)
     strncpy(final_name, in_name, strlen(in_name) - 1);
     str_remove_char(final_name, ' ', 0);
 
-    sprintf(default_package, "net.%s.%s", strlwr(user), strlwr(final_name));
+    char lower_name[64] = {'\0'};
+    strcpy(lower_name, final_name);
+    strlwr(lower_name);
+
+    sprintf(default_package, "net.%s.%s", strlwr(user), lower_name);
     
     // Project type
     printf("Project Type - (r)unnable/(l)ibrary, leave blank for default (runnable): ");
@@ -98,13 +102,12 @@ void new(JOCOA_COMMAND_ARGS)
 
     if (type_str[0] == 'r') // Runnable
     {
-        strcat(src_dir, "/main");
         strcat(java_dir, "/main/Main.java");
         sprintf(java_contents, "package %s.main;\n\npublic class Main {\n\tpublic static void main(String[] args) {\n\t\tSystem.out.println(\"Hello, World!\");\n\t}\n}", package);
+        puts(java_dir);
     }
     else if (type_str[0] == 'l') // Library
     {
-        strcat(src_dir, "/library");
         strcat(java_dir, "/library/Library.java");\
         sprintf(java_contents, "package %s.library;\n\npublic class Library {\n\tpublic static void hello() {\n\t\tSystem.out.println(\"Hello, World!\");\n\t}\n}", package);
     }
@@ -113,19 +116,38 @@ void new(JOCOA_COMMAND_ARGS)
     create_directory(lib_dir);
     create_directory(res_dir);
     create_directory(bin_dir);
-    create_directory(java_dir);
-    write_file(ini_dir, ini_contents);
     write_file(java_dir, java_contents);
+    write_file(ini_dir, ini_contents);
 }
 
 void search(JOCOA_COMMAND_ARGS)
 {
-    // 
+    FILE* file;
+
+    if (ini_openread("./jocoa.ini", &file))
+    {
+        char name[UNLEN + 1] = {'\0'};
+        char type[12] = {'\0'};
+        char package[UNLEN + 1] = {'\0'};
+        char src_dir[UNLEN + 1] = {'\0'};
+        char jars_dir[UNLEN + 1] = {'\0'};
+        char natives_dir[UNLEN + 1] = {'\0'};
+
+        ini_gets("project", "name", "JOCOA_NONE", name, sizeof(name), "./jocoa.ini"); puts(name);
+        ini_gets("project", "type", "JOCOA_NONE", type, sizeof(type), "./jocoa.ini"); puts(type);
+        ini_gets("project", "package", "JOCOA_NONE", package, sizeof(package), "./jocoa.ini"); puts(package);
+        ini_gets("sources", "folder", "JOCOA_NONE", src_dir, sizeof(src_dir), "./jocoa.ini"); puts(src_dir);
+        ini_gets("dependencies", "jars", "JOCOA_NONE", jars_dir, sizeof(jars_dir), "./jocoa.ini"); puts(jars_dir);
+        ini_gets("dependencies", "natives", "JOCOA_NONE", natives_dir, sizeof(natives_dir), "./jocoa.ini"); puts(natives_dir);
+
+        ini_close(&file);
+    }
+
 }
 
 void run(JOCOA_COMMAND_ARGS)
 {
-    // 
+    char* javac;
 }
 
 void clean(JOCOA_COMMAND_ARGS)

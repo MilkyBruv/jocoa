@@ -46,6 +46,8 @@ int create_directory(char path[])
             logger_error(log_str);
         }
     }
+
+    return 0;
 }
 
 int clear_directory(char path[])
@@ -119,10 +121,12 @@ int write_file(char path[], char contents[])
 {
     char log_str[JOCOA_MAX_PATH];
 
-    char file_path[JOCOA_MAX_PATH];
-    sprintf(file_path, ".%c%s", JOCOA_OS_SEP, path);
+    char* new_path = standardise_path(path);
 
-    if (create_file(path) == 1)
+    char file_path[JOCOA_MAX_PATH];
+    sprintf(file_path, ".%c%s", JOCOA_OS_SEP, new_path);
+
+    if (create_file(new_path) == 1)
     {
         sprintf(log_str, "Failed to write to %s", file_path);
         logger_error(log_str);
